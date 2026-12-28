@@ -5,8 +5,8 @@
   --edge: clamp(1.25rem, 5vw, 5rem);
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { background: var(--ground); color: var(--text); font: 400 1.125rem/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; }
+html { background: var(--ground); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { color: var(--text); font: 400 1.125rem/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; }
 img { display: block; max-width: 100%; height: auto; }
 [hidden] { display: none !important; }
 h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; }
@@ -25,6 +25,28 @@ em { font-style: normal; color: var(--gold); }
 .button { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0 1.75rem; border-radius: 99px; background: var(--gold); color: var(--on-gold); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .button:hover { background: #EDD29A; }
 .button.small { min-height: 2.75rem; padding: 0 1.125rem; font-size: 1rem; }
+
+/* Slow warm light behind the dark sections, like lamps in a studio, under a fine paper grain.
+   It stays still while the page scrolls over it. */
+body::before, body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; }
+body::before { inset: -12%;
+  background:
+    radial-gradient(38% 46% at 82% 24%, rgb(196 112 62 / .30), transparent 72%),
+    radial-gradient(34% 44% at 12% 30%, rgb(74 128 150 / .22), transparent 72%),
+    radial-gradient(42% 40% at 50% 96%, rgb(223 192 127 / .17), transparent 72%);
+  animation: drift 24s ease-in-out infinite alternate; }
+body::after { inset: 0; opacity: .035;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .94 0 0 0 0 .84 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E"); }
+@keyframes drift { to { transform: translate3d(-4%, 4%, 0) scale(1.1); } }
+
+/* Pictures lift towards the pointer and catch the light */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .row figure img, .pair, .phones img, .prints img, .sheets img, .pairs img, .wide img { transition: transform .5s cubic-bezier(.16, 1, .3, 1), box-shadow .5s; }
+  .row figure:hover img, .pair:hover, .phones img:hover, .prints figure:hover img, .sheets img:hover, .pairs img:hover { transform: translateY(-.5rem) scale(1.025); }
+  .row figure:hover img, .pair:hover, .phones img:hover, .prints figure:hover img, .sheets img:hover, .pairs img:hover, .wide img:hover { box-shadow: 0 1.5rem 3.5rem -1rem rgb(223 160 80 / .45); }
+  .paper .row figure:hover img, .paper .pair:hover, .paper .phones img:hover { box-shadow: 0 1.5rem 3rem -1rem rgb(70 45 20 / .5); }
+  #sketch .row figure:hover img { box-shadow: none; }
+}
 
 /* Apple's own badge: never recolour, redraw or crop it */
 .badge { display: inline-block; margin-top: 2.25rem; }
@@ -65,7 +87,6 @@ figcaption strong { display: block; color: var(--text); font-size: 1.1875rem; }
   @media (max-width: 760px) { .pin.live #face-viewer figure img { height: min(100cqh - 1.5rem, 217cqw); } }
   .pin.live figcaption { min-height: 0; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 .row { display: grid; gap: clamp(1rem, 2vw, 2rem); max-width: 84rem; margin: clamp(2rem, 4vw, 3.5rem) auto 0; }
 .row img { border-radius: 1.125rem; aspect-ratio: 1000 / 1185; object-fit: cover; object-position: top; }
@@ -117,7 +138,7 @@ figcaption strong { display: block; color: var(--text); font-size: 1.1875rem; }
 .compare:has(input:focus-visible) { outline: 3px solid var(--deep-gold); outline-offset: 4px; }
 
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; max-width: 60rem; margin: 0 auto; text-align: center; }
-.plans > div { background: #1A1A1D; border-radius: 1.5rem; padding: 2.25rem 1.25rem; color: var(--quiet); }
+.plans > div { background: #242326; border-radius: 1.5rem; padding: 2.25rem 1.25rem; color: var(--quiet); }
 .plans .best { background: var(--gold); color: var(--on-gold); }
 .plans h3 { margin: 0; font: 600 1.1875rem/1.3 -apple-system, "Segoe UI", Roboto, sans-serif; }
 .cost { font: 700 clamp(3rem, 5vw, 4.5rem)/1.1 var(--display); color: var(--text); margin: .5rem 0 .25rem; }
@@ -164,7 +185,7 @@ section[id] { scroll-margin-top: 3.5rem; }
   .plans { grid-template-columns: 1fr; }
   .columns { grid-template-columns: 1fr 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body::before { animation: none; } }
 
 /* Support, privacy and terms */
 .text { max-width: 48rem; margin: 0 auto; padding: 9rem var(--edge) 6rem; }
