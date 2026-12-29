@@ -17,6 +17,12 @@ for (const viewer of document.querySelectorAll('.viewer')) {
   };
   narrow.addEventListener('change', () => choose(choices.querySelector('[aria-pressed=true]')));
   const pin = viewer.closest('.pin');
+  // Every picture is fetched well before it is needed, so scrolling never shows a gap.
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    for (const button of choices.children) new Image().src = source(button);
+  }, { rootMargin: '2500px' }).observe(pin || viewer);
   const canPin = matchMedia('(min-height: 520px)');
   const distance = () => pin.offsetHeight - viewer.offsetHeight;
   choices.addEventListener('click', ({ target }) => {
@@ -29,12 +35,6 @@ for (const viewer of document.querySelectorAll('.viewer')) {
   });
   if (pin) {
     pin.classList.add('live');
-    // Fetch every picture shortly before it is needed, so scrolling never shows a gap.
-    new IntersectionObserver((entries, observer) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      for (const button of choices.children) new Image().src = source(button);
-      observer.disconnect();
-    }, { rootMargin: '1000px' }).observe(pin);
     let shown;
     const follow = () => {
       // A .narrow one has no height on a wide screen.
@@ -47,12 +47,87 @@ for (const viewer of document.querySelectorAll('.viewer')) {
     addEventListener('resize', follow);
     follow();
   }
-  // Loaded once the viewer is near, so switching is instant.
-  new IntersectionObserver((entries, observer) => {
-    if (!entries[0].isIntersecting) return;
-    observer.disconnect();
-    for (const { dataset } of choices.children) new Image().src = dataset.src;
-  }, { rootMargin: '600px' }).observe(viewer);
+}
+
+// The film follows the scroll. With reduced motion it stays an ordinary film with a play button.
+const film = document.querySelector('.film');
+const movie = film.querySelector('video');
+const phone = matchMedia('(max-width: 760px)').matches;
+const reel = phone ? movie.dataset.small : movie.dataset.wide;
+movie.hidden = false;
+movie.poster = reel + '.webp';
+if (phone) Object.assign(movie, { width: 720, height: 1564 });
+// Once the film is in, the pictures below it follow one at a time, unless the visitor is saving data.
+const loadPictures = async () => {
+  if (navigator.connection?.saveData) return;
+  for (const picture of document.querySelectorAll('img[loading=lazy]')) {
+    // A hidden one belongs to another screen size.
+    if (!picture.offsetParent || picture.complete) continue;
+    picture.fetchPriority = 'low';
+    picture.loading = 'eager';
+    await picture.decode().catch(() => {});
+  }
+};
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  movie.src = reel + '.mp4';
+  addEventListener('load', loadPictures, { once: true });
+} else {
+  const chapters = [...film.querySelectorAll('.chapters > div')];
+  const starts = [...chapters.map(({ dataset }) => +dataset.from), 25.2];
+  // How much of the scroll each chapter gets. Short ones in the film get more time here.
+  const share = [7.5, 3, 4.5, 4.5, 1.8, 2.6, 2];
+  const whole = share.reduce((a, b) => a + b);
+  film.classList.add('live');
+  movie.controls = false;
+  let shown = 0;
+  let running = false;
+  let current;
+
+  const wanted = () => {
+    let left = Math.min(Math.max(-film.getBoundingClientRect().top / (film.offsetHeight - innerHeight), 0), 1) * whole;
+    let i = 0;
+    while (i < share.length - 1 && left > share[i]) left -= share[i++];
+    return starts[i] + (starts[i + 1] - starts[i]) * Math.min(left / share[i], 1);
+  };
+  const step = () => {
+    const target = wanted();
+    // Ease towards the scroll, so a mouse wheel turns the head smoothly too.
+    shown = Math.abs(target - shown) < 0.02 ? target : shown + (target - shown) * 0.2;
+    if (movie.readyState && !movie.seeking && Math.abs(movie.currentTime - shown) > 0.015) movie.currentTime = shown;
+    const now = starts.findLastIndex((start, i) => i < chapters.length && start <= shown);
+    if (now !== current) chapters.forEach((chapter, i) => {
+      chapter.classList.toggle('now', i === now);
+      chapter.classList.toggle('past', i < now);
+      chapter.setAttribute('aria-hidden', i !== now);
+    });
+    current = now;
+    const entering = Math.min(Math.max(film.getBoundingClientRect().top / innerHeight, 0), 1);
+    movie.style.setProperty('--grow', 1 - entering * 0.14);
+    if (running) requestAnimationFrame(step);
+  };
+  new IntersectionObserver(([{ isIntersecting }]) => {
+    if (isIntersecting && !running) requestAnimationFrame(step);
+    running = isIntersecting;
+  }).observe(film);
+  step();
+
+  // Fetch the whole film as soon as the opening picture is in, so any moment of it is ready.
+  const load = async () => {
+    try {
+      const answer = await fetch(reel + '.mp4');
+      if (!answer.ok) throw new Error(answer.status);
+      movie.src = URL.createObjectURL(await answer.blob());
+    } catch {
+      movie.src = reel + '.mp4'; // The browser streams it instead.
+    }
+    movie.preload = 'auto';
+    // Safari draws nothing until a film has played once.
+    movie.addEventListener('loadeddata', () => movie.play().then(() => movie.pause(), () => {}), { once: true });
+    movie.load();
+    loadPictures();
+  };
+  const opening = document.querySelector('.opening img');
+  opening.complete ? load() : ['load', 'error'].forEach((name) => opening.addEventListener(name, load, { once: true }));
 }
 
 // Drag between the photo and the drawing.

@@ -88,6 +88,30 @@ figcaption strong { display: block; color: var(--text); font-size: 1.1875rem; }
   .pin.live figcaption { min-height: 0; }
 }
 
+/* The film. script.js adds .live: it stays on screen and follows the scroll. */
+main > section.film { padding-block: clamp(3rem, 6vw, 6rem); }
+.film video { display: block; width: auto; max-width: 100%; height: min(84svh, 68vw); margin: 0 auto; border-radius: 1.75rem; background: #1D3238; box-shadow: 0 0 0 .625rem #1A1A1D, 0 0 0 .6875rem #47433B, 0 3rem 8rem -1rem rgb(74 128 150 / .5); }
+.film .chapters { display: none; }
+.name { font: 700 clamp(3.25rem, 7.6vw, 7.5rem)/1 var(--display); letter-spacing: -.01em; }
+.name + p { margin-top: 1.25rem; max-width: 24ch; color: var(--quiet); font-size: clamp(1.1875rem, 1.6vw, 1.5rem); line-height: 1.4; }
+main > section.film.live { height: 800svh; padding-block: 0; }
+.live .still { position: sticky; top: 0; height: 100svh; padding-top: 4rem; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+.live .chapters { display: grid; }
+.chapters > div { grid-area: 1 / 1; align-self: center; opacity: 0; transform: translateY(1.5rem); transition: opacity .35s, transform .5s cubic-bezier(.16, 1, .3, 1); }
+.chapters > .past { transform: translateY(-1.5rem); }
+.chapters > .now { opacity: 1; transform: none; }
+.live video { height: min(100svh - 8rem, 68vw); margin: 0; transform: scale(var(--grow, 1)); }
+@media (max-width: 760px) {
+  .film video { height: min(78svh, 180vw); }
+  main > section.film.live { height: 700svh; }
+  .live .still { grid-template: auto minmax(0, 1fr) / 1fr; padding: 5rem 0 1.5rem; gap: 1.25rem; justify-items: center; }
+  .live video { height: 100%; }
+  .chapters { width: 100%; text-align: center; }
+  .chapters > div { align-self: start; }
+  .name { font-size: 2.75rem; }
+  .name + p { margin: .375rem auto 0; max-width: 34ch; min-height: 2.8em; font-size: 1.0625rem; }
+}
+
 .row { display: grid; gap: clamp(1rem, 2vw, 2rem); max-width: 84rem; margin: clamp(2rem, 4vw, 3.5rem) auto 0; }
 .row img { border-radius: 1.125rem; aspect-ratio: 1000 / 1185; object-fit: cover; object-position: top; }
 /* Names centred under their pictures, like the headings above them */
