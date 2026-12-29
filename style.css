@@ -124,6 +124,8 @@ main > section.film.live { height: 800svh; padding-block: 0; }
 .pin.narrow { display: none; }
 @media (max-width: 760px) {
   .pin.narrow.live { display: block; }
+  /* Three names, then two */
+  #styles-viewer .choices { max-width: 17rem; margin-inline: auto; }
   .pin.narrow.live + .row { display: none; }
 }
 #face-viewer { max-width: 72rem; }
@@ -160,7 +162,8 @@ main > section.film.live { height: 800svh; padding-block: 0; }
 .paper figcaption strong { color: var(--ink); }
 .paper .choices button { background: #DDD0B8; color: var(--ink); }
 .paper .choices button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-#sketch .row img { mix-blend-mode: multiply; }
+#sketch .row img, #sketch .viewer img { mix-blend-mode: multiply; }
+#sketch .viewer figure { background: var(--paper); }
 .compare { --at: 50%; touch-action: pan-y; }
 .compare > img:first-child { mix-blend-mode: multiply; }
 .compare .over { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
