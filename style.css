@@ -255,6 +255,15 @@ section[id] { scroll-margin-top: 3.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body::before { animation: none; } }
 
+/* Pages fade into each other, and answers slide open */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  @supports (interpolate-size: allow-keywords) {
+    details::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; transition: block-size .3s ease-in-out, content-visibility .3s ease-in-out; transition-behavior: allow-discrete; }
+    details:not([open])::details-content { block-size: 0; }
+  }
+}
+
 /* High contrast themes drop background colours, so what they show needs a border or a system colour */
 @media (forced-colors: active) {
   .button, .menu, .choices button, .plans > div, .cookies, .cookies button { border: 1px solid; }

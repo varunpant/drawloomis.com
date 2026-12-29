@@ -33,7 +33,16 @@ if (ANALYTICS_ID) {
   const banner = document.createElement('section');
   banner.className = 'cookies';
   banner.setAttribute('aria-label', 'Cookies');
-  banner.innerHTML = '<p>Can we use Google Analytics cookies to count visits? <a href="/privacy#website">Privacy</a></p><div><button type="button" value="no">Decline</button><button type="button" value="yes">Accept</button></div>';
+  const make = (tag, properties, ...children) => {
+    const element = Object.assign(document.createElement(tag), properties);
+    element.append(...children);
+    return element;
+  };
+  banner.append(
+    make('p', {}, 'Can we use Google Analytics cookies to count visits? ', make('a', { href: '/privacy#website' }, 'Privacy')),
+    make('div', {}, make('button', { type: 'button', value: 'no' }, 'Decline'), make('button', { type: 'button', value: 'yes' }, 'Accept')),
+  );
+  let opener;
   banner.hidden = read() !== null;
   document.body.append(banner);
 
@@ -42,6 +51,9 @@ if (ANALYTICS_ID) {
     const before = read();
     save(target.value);
     banner.hidden = true;
+    // Opened from the footer, it hands the keyboard back there.
+    opener?.focus();
+    opener = null;
     if (target.value === before) return;
     target.value === 'yes' ? startAnalytics() : stopAnalytics();
     // Analytics that is already running only stops fully with a fresh page.
@@ -53,6 +65,6 @@ if (ANALYTICS_ID) {
   const link = document.createElement('button');
   link.type = 'button';
   link.textContent = 'Cookies';
-  link.addEventListener('click', () => { banner.hidden = false; banner.querySelector('button').focus(); });
+  link.addEventListener('click', () => { opener = link; banner.hidden = false; banner.querySelector('button').focus(); });
   document.querySelector('footer .columns > div:last-child').append(link);
 }

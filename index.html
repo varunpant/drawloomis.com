@@ -16,10 +16,11 @@
   <link rel="icon" href="images/icon-180.png"><link rel="apple-touch-icon" href="images/icon-180.png">
   <link rel="preload" as="image" href="images/hero-tall.webp" media="(max-width: 760px)" fetchpriority="high">
   <link rel="preload" as="image" href="images/hero-wide.webp" media="(min-width: 760.02px)" fetchpriority="high">
-  <link rel="preload" as="image" href="images/film-phone.webp" media="(max-width: 760px)">
-  <link rel="preload" as="image" href="images/film-pad.webp" media="(min-width: 760.02px)">
-  <link rel="stylesheet" href="style.css?v=b4091c68">
+  <link rel="preload" as="image" href="images/film-phone.webp" media="(max-width: 760px)" fetchpriority="low">
+  <link rel="preload" as="image" href="images/film-pad.webp" media="(min-width: 760.02px)" fetchpriority="low">
+  <link rel="stylesheet" href="style.css?v=c38ae058">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DrawLoomis", "alternateName": "DrawLoomis: Portrait Drawing", "operatingSystem": "iOS, iPadOS", "applicationCategory": "DesignApplication", "url": "https://drawloomis.com/", "installUrl": "https://apps.apple.com/app/id6757978345", "image": "https://drawloomis.com/images/share.jpg", "description": "A toolkit for artists: head construction guide, grid method, photo to line art, value study, grisaille, colour study and print to scale, for portraits and landscapes.", "featureList": ["Head construction guide", "Drawing grid with real-size squares", "Photo to sketch", "Value study in 2 to 10 steps", "Grisaille study in grey", "Colour study with flat patches", "Print to scale from A6 to A1"], "offers": [{"@type": "Offer", "name": "Download", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro monthly", "price": "1.99", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro yearly", "price": "9", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro lifetime", "price": "19", "priceCurrency": "USD"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it work on photos without a face?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Scale Grid, Sketch, Values, Mosaic and printing work on any photo: landscapes, buildings, still life or animals. Only the head guide needs a face."}}, {"@type": "Question", "name": "Can it find a face that is turned to the side?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A three-quarter view works well. A face turned almost fully away has too few features to measure."}}, {"@type": "Question", "name": "Are my photos uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. They stay on your iPhone or iPad, unless you share them yourself."}}]}]</script>
+  <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -195,8 +196,8 @@
       <p class="terms">US prices. Prices vary by country. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period.</p>
     </section>
 
-    <section id="questions" tabindex="-1">
-      <div class="intro"><h2>Questions</h2></div>
+    <section id="questions" tabindex="-1" aria-labelledby="questions-heading">
+      <div class="intro"><h2 id="questions-heading">Questions</h2></div>
       <div class="faq"><details><summary>Does it work on photos without a face?</summary><p>Yes. Scale Grid, Sketch, Values, Mosaic and printing work on any photo: landscapes, buildings, still life or animals. Only the head guide needs a face.</p></details><details><summary>Can it find a face that is turned to the side?</summary><p>Yes. A three-quarter view works well. A face turned almost fully away has too few features to measure.</p></details><details><summary>Are my photos uploaded?</summary><p>No. They stay on your iPhone or iPad, unless you share them yourself.</p></details></div>
     </section>
 
@@ -211,7 +212,7 @@
     <p>© 2027 DrawLoomis. Apple, iPhone, iPad and App Store are trademarks of Apple Inc.</p>
   </footer>
   <script src="script.js?v=5480cad1" defer></script>
-  <script src="/cookies.js?v=03f6d278" defer></script>
+  <script src="/cookies.js?v=21cdae00" defer></script>
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "15d229c9f1c549719dd83d3a173032ee", "spa": false}'></script>
 </body>
 </html>
