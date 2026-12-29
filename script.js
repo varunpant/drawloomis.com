@@ -57,16 +57,19 @@ const reel = phone ? movie.dataset.small : movie.dataset.wide;
 movie.hidden = false;
 movie.poster = reel + '.webp';
 if (phone) Object.assign(movie, { width: 720, height: 1564 });
-// Once the film is in, the pictures below it follow one at a time, unless the visitor is saving data.
+// Once the film is in, the pictures below it follow four at a time, unless the visitor is saving data.
 const loadPictures = async () => {
   if (navigator.connection?.saveData) return;
-  for (const picture of document.querySelectorAll('img[loading=lazy]')) {
-    // A hidden one belongs to another screen size.
-    if (!picture.offsetParent || picture.complete) continue;
-    picture.fetchPriority = 'low';
-    picture.loading = 'eager';
-    await picture.decode().catch(() => {});
-  }
+  // A hidden one belongs to another screen size.
+  const waiting = [...document.querySelectorAll('img[loading=lazy]')].filter((picture) => picture.offsetParent && !picture.complete);
+  const fetchNext = async () => {
+    for (let picture; (picture = waiting.shift());) {
+      picture.fetchPriority = 'low';
+      picture.loading = 'eager';
+      await picture.decode().catch(() => {});
+    }
+  };
+  for (let i = 0; i < 4; i++) fetchNext();
 };
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   movie.src = reel + '.mp4';
