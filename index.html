@@ -18,15 +18,16 @@
   <link rel="preload" as="image" href="images/hero-wide.webp" media="(min-width: 760.02px)" fetchpriority="high">
   <link rel="preload" as="image" href="images/film-phone.webp" media="(max-width: 760px)">
   <link rel="preload" as="image" href="images/film-pad.webp" media="(min-width: 760.02px)">
-  <link rel="stylesheet" href="style.css?v=3688d474">
+  <link rel="stylesheet" href="style.css?v=defd9dbd">
   <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DrawLoomis", "alternateName": "DrawLoomis: Portrait Drawing", "operatingSystem": "iOS, iPadOS", "applicationCategory": "DesignApplication", "url": "https://drawloomis.com/", "installUrl": "https://apps.apple.com/app/id6757978345", "image": "https://drawloomis.com/images/share.jpg", "description": "A toolkit for artists: head construction guide, grid method, photo to line art, value study, grisaille, colour study and print to scale, for portraits and landscapes.", "featureList": ["Head construction guide", "Drawing grid with real-size squares", "Photo to sketch", "Value study in 2 to 10 steps", "Grisaille study in grey", "Colour study with flat patches", "Print to scale from A6 to A1"], "offers": [{"@type": "Offer", "name": "Download", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro monthly", "price": "1.99", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro yearly", "price": "9", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro lifetime", "price": "19", "priceCurrency": "USD"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it work on photos without a face?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Scale Grid, Sketch, Values, Mosaic and printing work on any photo: landscapes, buildings, still life or animals. Only the head guide needs a face."}}, {"@type": "Question", "name": "Can it find a face that is turned to the side?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A three-quarter view works well. A face turned almost fully away has too few features to measure."}}, {"@type": "Question", "name": "Are my photos uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. They stay on your iPhone or iPad, unless you share them yourself."}}]}]</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar">
     <a class="brand" href="/"><img src="images/icon-180.png" alt="" width="32" height="32">DrawLoomis</a>
-    <nav aria-label="Tools"><a href="#head-guide">Head Guide</a><a href="#grid">Grid</a><a href="#print">Print</a><a href="#sketch">Line art</a><a href="#values">Values</a><a href="#colour">Colour</a><a href="#price">Price</a></nav>
+    <nav id="menu" popover aria-label="Tools"><a href="#head-guide">Head Guide</a><a href="#grid">Grid</a><a href="#print">Print</a><a href="#sketch">Line art</a><a href="#values">Values</a><a href="#colour">Colour</a><a href="#price">Price</a></nav>
     <a class="button small" href="https://apps.apple.com/app/id6757978345">Get the app</a>
+    <button class="menu" type="button" popovertarget="menu" aria-label="Menu"><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 2h20M1 8h20M1 14h20"/></svg></button>
   </header>
   <main id="main" tabindex="-1">
     <section class="opening">
@@ -59,7 +60,7 @@
       <div class="phones"><img src="images/phone-adjust.webp" width="640" height="1390" loading="lazy" alt="The Adjust screen, with a crop frame around a plaster head"><img src="images/phone-photo.webp" width="640" height="1390" loading="lazy" alt="The cropped photo, ready to draw from"></div>
     </section>
 
-    <section id="head-guide">
+    <section id="head-guide" tabindex="-1">
       <div class="intro"><h2>Head construction guide</h2><p class="lead">DrawLoomis finds the face and draws the skull, brow line and jaw over it. Get these right and the likeness is much easier.</p></div>
       <div class="pin" style="--steps:7"><div class="viewer" id="guide-viewer">
         <figure><img src="images/woman-head-full.webp" width="1000" height="1185" loading="lazy" alt="Plaster head with the skull ball, brow line, side plane and jaw drawn over it"><figcaption aria-live="polite">The skull as a ball, the brow line, the side of the head and the jaw.</figcaption></figure>
@@ -81,7 +82,7 @@
       <div class="row three"><figure><img src="images/both-line.webp" width="1000" height="1185" loading="lazy" alt="Line drawing of a plaster head with the full head guide over it"><figcaption><strong>With Sketch</strong></figcaption></figure><figure><img src="images/both-values.webp" width="1000" height="1185" loading="lazy" alt="Plaster head in five greys with the face mask over it"><figcaption><strong>With Values</strong></figcaption></figure><figure><img src="images/both-full-thirds.webp" width="1000" height="1185" loading="lazy" alt="Plaster head with the full head guide and the thirds"><figcaption><strong>Two guides together</strong></figcaption></figure></div>
     </section>
 
-    <section id="grid" class="paper">
+    <section id="grid" tabindex="-1" class="paper">
       <div class="intro"><h2>Copy a portrait with the grid method</h2><p class="lead">Scale Grid puts numbered squares on your photo. Rule the same squares on your paper, from A6 to A1, and draw one at a time.</p></div>
       <div class="viewer" id="grid-viewer">
         <figure><img src="images/man-grid-20.webp" width="1000" height="1185" loading="lazy" alt="Plaster head under a numbered grid of 20 mm squares"><figcaption aria-live="polite">Good for most A4 drawings.</figcaption></figure>
@@ -94,7 +95,7 @@
       <div class="phones"><img src="images/phone-grid.webp" width="640" height="1390" loading="lazy" alt="Scale Grid settings: paper size, square size, line thickness and colour"><img src="images/phone-grid-save.webp" width="640" height="1390" loading="lazy" alt="The Export screen, with Save to Photos, Share and Print to Size"></div>
     </section>
 
-    <section id="print">
+    <section id="print" tabindex="-1">
       <div class="intro"><h2>Print to size</h2><p class="lead">Print your photo or outline, with or without the grid. A 20 mm square measures 20 mm on paper.</p></div>
       <div class="prints">
         <figure><img src="images/print-photo-a4-0.webp" width="600" height="849" loading="lazy" alt="A4 sheet with a portrait and a numbered grid"><figcaption><strong>Photo with grid</strong></figcaption></figure>
@@ -106,7 +107,7 @@
       <div class="sheets" style="--across:2"><img src="images/print-photo-a3-0.webp" width="600" height="849" loading="lazy" alt=""><img src="images/print-photo-a3-1.webp" width="600" height="849" loading="lazy" alt=""><img src="images/print-photo-a3-2.webp" width="600" height="849" loading="lazy" alt=""><img src="images/print-photo-a3-3.webp" width="600" height="849" loading="lazy" alt=""></div>
     </section>
 
-    <section id="sketch" class="paper">
+    <section id="sketch" tabindex="-1" class="paper">
       <div class="intro"><h2>Turn pictures into line art</h2><p class="lead">Sketch gives you a clean outline to trace or copy. It works on your iPhone or iPad, without the internet.</p></div>
       <div class="stage compare" data-compare><img src="images/woman-sketch-charcoal.webp" width="1000" height="1185" loading="lazy" alt="The head as a line drawing"><img class='over' src="images/woman-photo.webp" width="1000" height="1185" loading="lazy" alt="The head as a photo"><span class="line" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Compare the photo with the drawing" hidden></div>
       <h3>Five drawing styles</h3>
@@ -120,7 +121,7 @@
       <div class="gallery"><figure class="pair"><img src="images/painted-photo.webp" width="800" height="948" loading="lazy" alt="Photo of a painted bust"><img src="images/painted-drawing.webp" width="800" height="948" loading="lazy" alt="Line drawing of a painted bust, made from the photo"></figure><figure class="pair"><img src="images/oldman-photo.webp" width="800" height="948" loading="lazy" alt="Photo of a bearded philosopher"><img src="images/oldman-drawing.webp" width="800" height="948" loading="lazy" alt="Line drawing of a bearded philosopher, made from the photo"></figure><figure class="pair"><img src="images/horse-photo.webp" width="800" height="948" loading="lazy" alt="Photo of a horse’s head"><img src="images/horse-drawing.webp" width="800" height="948" loading="lazy" alt="Line drawing of a horse’s head, made from the photo"></figure><figure class="pair"><img src="images/hand-photo.webp" width="800" height="948" loading="lazy" alt="Photo of an open hand"><img src="images/hand-drawing.webp" width="800" height="948" loading="lazy" alt="Line drawing of an open hand, made from the photo"></figure><figure class="pair"><img src="images/cat-photo.webp" width="800" height="948" loading="lazy" alt="Photo of a tabby cat"><img src="images/cat-drawing.webp" width="800" height="948" loading="lazy" alt="Line drawing of a tabby cat, made from the photo"></figure><figure class="pair"><img src="images/flowers-photo.webp" width="800" height="948" loading="lazy" alt="Photo of lilies in a vase"><img src="images/flowers-drawing.webp" width="800" height="948" loading="lazy" alt="Line drawing of lilies in a vase, made from the photo"></figure><figure class="pair"><img src="images/figure-photo.webp" width="800" height="948" loading="lazy" alt="Photo of an artist’s wooden figure"><img src="images/figure-drawing.webp" width="800" height="948" loading="lazy" alt="Line drawing of an artist’s wooden figure, made from the photo"></figure><figure class="pair"><img src="images/still-photo.webp" width="800" height="948" loading="lazy" alt="Photo of a copper jug and pears"><img src="images/still-drawing.webp" width="800" height="948" loading="lazy" alt="Line drawing of a copper jug and pears, made from the photo"></figure><figure class="pair"><img src="images/house-photo.webp" width="800" height="948" loading="lazy" alt="Photo of an old stone house"><img src="images/house-drawing.webp" width="800" height="948" loading="lazy" alt="Line drawing of an old stone house, made from the photo"></figure></div>
     </section>
 
-    <section id="values">
+    <section id="values" tabindex="-1">
       <div class="intro"><h2>Value study</h2><p class="lead">Reduce a photo to 2 to 10 flat steps from dark to light.</p></div>
       <div class="pin" style="--steps:6"><div class="viewer" id="values-viewer">
         <figure><img src="images/man-values-5.webp" width="1000" height="1185" loading="lazy" alt="Plaster head in 5 values, from black to white"><figcaption aria-live="polite">Good for most portraits.</figcaption></figure>
@@ -151,7 +152,7 @@
       <div class="row two pages"><figure><img src="images/breakdown-grey.webp" width="1000" height="1414" loading="lazy" alt="Printed page with a bust in 2, 4 and 5 greys, then the photo in black and white"><figcaption><strong>In grey</strong></figcaption></figure><figure><img src="images/breakdown-colour.webp" width="1000" height="1414" loading="lazy" alt="Printed page with a bust in 2, 4 and 5 values of its own colours, then the photo"><figcaption><strong>In colour</strong></figcaption></figure></div>
     </section>
 
-    <section id="colour" class="paper">
+    <section id="colour" tabindex="-1" class="paper">
       <div class="intro"><h2>Colour study</h2><p class="lead">A photo has thousands of colours. Mosaic groups the similar ones into flat patches, so you know what to mix.</p></div>
       <div class="pin" style="--steps:4"><div class="viewer" id="mosaic-viewer">
         <figure><img src="images/painted-mosaic-2000.webp" width="1000" height="1185" loading="lazy" alt="Painted head broken into large patches of flat colour"><figcaption aria-live="polite">The main colour of each area.</figcaption></figure>
@@ -167,19 +168,19 @@
       <div class="row three"><figure><img src="images/painted-mosaic-600.webp" width="1000" height="1185" loading="lazy" alt="Painted head in patches of flat colour"><figcaption><strong>Mosaic</strong>Patches follow the shapes. Inspired by SLIC superpixels.</figcaption></figure><figure><img src="images/painted-own-5.webp" width="1000" height="1185" loading="lazy" alt="Painted head in five values with its own colours"><figcaption><strong>Values in colour</strong>Five steps of light and dark, in the photo’s own colours.</figcaption></figure><figure><img src="images/painted-average-5.webp" width="1000" height="1185" loading="lazy" alt="Painted head in five average colours"><figcaption><strong>Average colours</strong>One colour for each value step: a limited palette.</figcaption></figure></div>
     </section>
 
-    <section id="landscapes">
+    <section id="landscapes" tabindex="-1">
       <div class="intro"><h2>Landscape drawing</h2><p class="lead">The grid, line art, values and mosaic work on landscapes too.</p></div>
       <div class="row two views"><figure><img src="images/landscape-grid.webp" width="1200" height="800" loading="lazy" alt="A river valley under a numbered grid"><figcaption><strong>Grid</strong></figcaption></figure><figure><img src="images/landscape-drawing.webp" width="1200" height="800" loading="lazy" alt="The valley as a line drawing"><figcaption><strong>Line art</strong></figcaption></figure><figure><img src="images/landscape-values.webp" width="1200" height="800" loading="lazy" alt="The valley in five greys"><figcaption><strong>Values</strong></figcaption></figure><figure><img src="images/landscape-mosaic.webp" width="1200" height="800" loading="lazy" alt="The valley in flat patches of colour"><figcaption><strong>Mosaic</strong></figcaption></figure></div>
     </section>
 
-    <section id="devices">
+    <section id="devices" tabindex="-1">
       <div class="intro"><h2>iPhone, iPad and iPhone Duo</h2><p class="lead">On iPad and an open iPhone Duo, the controls sit beside your photo.</p></div>
       <div class="wide"><img src="images/pad-values.webp?v=2" width="2000" height="1500" loading="lazy" alt="DrawLoomis on iPad, with the photo on the left and the Values controls on the right"></div>
       <div class="pairs"><img src="images/duo-open.webp" width="1400" height="984" loading="lazy" alt="DrawLoomis on an open iPhone Duo, with the head guide and its controls side by side"><img src="images/duo-folded.webp" width="700" height="1018" loading="lazy" alt="DrawLoomis on a folded iPhone Duo, with the buttons down the side"></div>
       <p class="aside centred">Save to Photos, share to any app, or print. Your original photo is never changed.</p>
     </section>
 
-    <section id="price">
+    <section id="price" tabindex="-1">
       <div class="intro"><h2>Price</h2><p class="lead">After the first week, some features stay free. The rest need Pro.</p></div>
       <div class="plans">
         <div><h3>Monthly</h3><p class="cost">$1.99</p><p>a month</p></div>
@@ -194,7 +195,7 @@
       <p class="terms">US prices. Prices vary by country. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period.</p>
     </section>
 
-    <section id="questions">
+    <section id="questions" tabindex="-1">
       <div class="intro"><h2>Questions</h2></div>
       <div class="faq"><details><summary>Does it work on photos without a face?</summary><p>Yes. Scale Grid, Sketch, Values, Mosaic and printing work on any photo: landscapes, buildings, still life or animals. Only the head guide needs a face.</p></details><details><summary>Can it find a face that is turned to the side?</summary><p>Yes. A three-quarter view works well. A face turned almost fully away has too few features to measure.</p></details><details><summary>Are my photos uploaded?</summary><p>No. They stay on your iPhone or iPad, unless you share them yourself.</p></details></div>
     </section>
@@ -209,7 +210,7 @@
     </div>
     <p>© 2027 DrawLoomis. Apple, iPhone, iPad and App Store are trademarks of Apple Inc.</p>
   </footer>
-  <script src="script.js?v=4c13ce61" defer></script>
+  <script src="script.js?v=5480cad1" defer></script>
   <script src="/cookies.js?v=03f6d278" defer></script>
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "15d229c9f1c549719dd83d3a173032ee", "spa": false}'></script>
 </body>

@@ -141,16 +141,33 @@ const slider = compare.querySelector('input');
 slider.hidden = false;
 slider.addEventListener('input', () => compare.style.setProperty('--at', `${slider.value}%`));
 
-// Keep the address in step with the section on screen, without adding steps to the Back button.
+// Mark the section on screen in the menu. Once the scroll settles the address follows, without adding steps to the Back button.
+const menu = document.querySelector('nav');
+const links = [...menu.querySelectorAll('a')];
 const sections = [...document.querySelectorAll('main > section[id]')];
 let waiting = false;
-function updateAddress() {
+let settled;
+function markSection() {
   waiting = false;
   const line = innerHeight * 0.4;
-  const current = sections.filter(section => section.getBoundingClientRect().top <= line).pop();
+  const current = sections.filter((section) => section.getBoundingClientRect().top <= line).pop();
   const hash = current ? '#' + current.id : '';
-  if (hash !== location.hash) history.replaceState(history.state, '', location.pathname + location.search + hash);
+  for (const link of links) {
+    if (link.hash === hash) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+  clearTimeout(settled);
+  settled = setTimeout(() => {
+    if (hash !== location.hash) history.replaceState(history.state, '', location.pathname + location.search + hash);
+  }, 150);
 }
 addEventListener('scroll', () => {
-  if (!waiting) { waiting = true; requestAnimationFrame(updateAddress); }
+  if (!waiting) { waiting = true; requestAnimationFrame(markSection); }
 }, { passive: true });
+
+// The menu closes when a link is followed, or when the row of links fits again.
+if (menu.showPopover) {
+  const close = () => { if (menu.matches(':popover-open')) menu.hidePopover(); };
+  menu.addEventListener('click', ({ target }) => { if (target.closest('a')) close(); });
+  matchMedia('(max-width: 62.5em)').addEventListener('change', close);
+}

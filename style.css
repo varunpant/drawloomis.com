@@ -213,12 +213,29 @@ footer > p { max-width: 72rem; margin: 2.5rem auto 0; }
 .cookies button { min-height: 2.75rem; border: 0; border-radius: 99px; background: var(--text); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 .cookies button:hover { background: #fff; }
 @media (max-width: 760px) { .cookies { left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); max-width: none; padding: 1rem; } }
-nav { display: flex; gap: clamp(1rem, 2vw, 2rem); }
+/* One list of links: a row in the bar, or a menu under its button when the row does not fit */
+nav { position: static; display: flex; gap: clamp(1rem, 2vw, 2rem); width: auto; height: auto; margin: 0; padding: 0; border: 0; overflow: visible; background: none; color: inherit; }
+.menu { display: none; }
 nav a { color: var(--text); text-decoration: none; font-size: 1rem; padding: .625rem 0; }
 nav a:hover { color: var(--gold); }
+nav a[aria-current] { color: var(--gold); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
 section[id] { scroll-margin-top: 3.5rem; }
 
-@media (max-width: 1000px) { nav { display: none !important; } }
+@media (max-width: 62.5em) {
+  nav { display: none; }
+  @supports selector(:popover-open) {
+    .menu { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: #2A2A2E; color: var(--text); cursor: pointer; }
+    .menu:hover { background: #3A3A3F; }
+    .bar .button { margin-left: auto; }
+    .bar { gap: .75rem; }
+    nav:popover-open { position: fixed; inset: calc(4.75rem + env(safe-area-inset-top)) var(--edge) auto auto; display: grid; gap: 0; width: min(18rem, 100vw - 2 * var(--edge)); max-height: calc(100dvh - 6rem); padding: .5rem 1.5rem; overflow: auto; border: 1px solid #47433B; border-radius: 1.25rem; background: #242326; color: var(--text); box-shadow: 0 1rem 3rem rgb(0 0 0 / .5); }
+    nav:popover-open a { padding: .75rem 0; font-size: 1.125rem; }
+    nav:popover-open a + a { border-top: 1px solid #3A3A3F; }
+  }
+}
+/* The smallest phones: the opening has its own App Store badge */
+@media (max-width: 24.3em) { .bar:has(.menu) { gap: .5rem; } .bar:has(.menu) .button { padding: 0 .875rem; } .brand { flex: none; } }
+@media (max-width: 23.4em) { .bar:has(.menu) .button { display: none; } .bar .menu { margin-left: auto; } }
 @media (max-width: 760px) {
   .opening { display: block; min-height: 0; padding-top: 4rem; }
   .opening picture, .opening picture img { position: static; height: auto; }
@@ -240,7 +257,7 @@ section[id] { scroll-margin-top: 3.5rem; }
 
 /* High contrast themes drop background colours, so what they show needs a border or a system colour */
 @media (forced-colors: active) {
-  .button, .choices button, .plans > div, .cookies, .cookies button { border: 1px solid; }
+  .button, .menu, .choices button, .plans > div, .cookies, .cookies button { border: 1px solid; }
   .choices button[aria-pressed="true"], .paper .choices button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
   .compare .line, .compare .line::after { background: Highlight; }
 }
