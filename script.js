@@ -1,5 +1,8 @@
 // Every section shows a finished picture without this file.
 
+// With reduced motion nothing is pinned to the scroll: the buttons and the film’s own controls do the work.
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // A picture with buttons: each button brings its own picture and sentence.
 for (const viewer of document.querySelectorAll('.viewer')) {
   const picture = viewer.querySelector('img');
@@ -16,7 +19,7 @@ for (const viewer of document.querySelectorAll('.viewer')) {
     for (const other of choices.children) other.setAttribute('aria-pressed', other === button);
   };
   narrow.addEventListener('change', () => choose(choices.querySelector('[aria-pressed=true]')));
-  const pin = viewer.closest('.pin');
+  const pin = still ? null : viewer.closest('.pin');
   // Every picture is fetched well before it is needed, so scrolling never shows a gap.
   new IntersectionObserver((entries, observer) => {
     if (!entries.some((entry) => entry.isIntersecting)) return;
@@ -71,7 +74,7 @@ const loadPictures = async () => {
   };
   for (let i = 0; i < 4; i++) fetchNext();
 };
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (still) {
   movie.src = reel + '.mp4';
   addEventListener('load', loadPictures, { once: true });
 } else {
@@ -101,7 +104,6 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     if (now !== current) chapters.forEach((chapter, i) => {
       chapter.classList.toggle('now', i === now);
       chapter.classList.toggle('past', i < now);
-      chapter.setAttribute('aria-hidden', i !== now);
     });
     current = now;
     const entering = Math.min(Math.max(film.getBoundingClientRect().top / innerHeight, 0), 1);
