@@ -67,7 +67,7 @@ main > section:not(.opening) { padding: clamp(5rem, 10vw, 10rem) var(--edge); }
 .intro { max-width: 60rem; margin: 0 auto clamp(2.5rem, 5vw, 4.5rem); text-align: center; }
 .lead { color: var(--quiet); font-size: clamp(1.1875rem, .75rem + .77vw, 1.5rem); line-height: 1.45; max-width: 44rem; margin: 1.5rem auto 0; text-wrap: pretty; }
 h3 { font: 700 clamp(min(1.75rem, 12vw), 1rem + 1.69vw, 2.75rem)/1.1 var(--display); text-align: center; margin: clamp(4rem, 8vw, 7.5rem) auto 0; max-width: 40rem; text-wrap: balance; }
-.aside { max-width: 40rem; margin: 1.25rem auto 0; text-align: center; color: var(--quiet); }
+.aside { text-wrap: balance; max-width: 40rem; margin: 1.25rem auto 0; text-align: center; color: var(--quiet); }
 figure img { width: 100%; }
 figcaption { margin-top: 1rem; color: var(--quiet); font-size: 1.0625rem; line-height: 1.4; }
 figcaption strong { display: block; color: var(--text); font-size: 1.1875rem; }
@@ -128,6 +128,8 @@ main > section.film.live { height: 800svh; padding-block: 0; }
 .row figcaption, .prints figcaption { text-align: center; }
 .three { grid-template-columns: repeat(3, 1fr); }
 .angles { max-width: 66rem; }
+.pair-row { grid-template-columns: 1fr 1fr; max-width: 60rem; }
+@media (min-width: 62.5em) { #guide-viewer .choices { margin-inline: -8rem; } }
 /* Three pictures side by side; on a phone they take turns in a pinned viewer instead. */
 .pin.narrow { display: none; }
 @media (max-width: 760px) {
@@ -244,6 +246,7 @@ section[id] { scroll-margin-top: 3.5rem; }
   .opening picture, .opening picture img { position: static; height: auto; }
   .opening .words { width: auto; padding: 2rem var(--edge) 1rem; }
   .four { grid-template-columns: repeat(2, 1fr); }
+  .pair-row { grid-template-columns: 1fr; max-width: 26rem; }
   .three, .five { display: flex; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #8A8377 transparent; scroll-snap-type: x mandatory; margin-inline: calc(var(--edge) * -1); padding: 0 var(--edge) 1rem; }
   .paper :is(.three, .five) { scrollbar-color: #7A6A55 transparent; }
   .three figure, .five figure { flex: 0 0 74%; scroll-snap-align: center; }

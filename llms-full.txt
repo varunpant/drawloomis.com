@@ -51,24 +51,28 @@ Automatically locates faces and projects 3D head construction and facial proport
 4. **Automatic sensitivity & border-padding fallbacks**: If no faces are found initially, retries at higher sensitivity (`0.2` confidence, keeping only faces with a valid 3D head pose) and retries on a `+35%` grey-padded canvas so tightly cropped heads touching the photo edge can still be measured.
 5. **"Look again" deep scan**: If a face still isn't found (e.g., dark lighting or very small subject), tapping **Look again** lifts shadows (`CIHighlightShadowAdjust` + `CIGammaAdjust`), re-runs detection, and scans overlapping `60%` and `35%` sliding-window tiles across the entire photo.
 
-### 7 Combinable Head Guide Overlays
+### 9 Combinable Head Guide Overlays
 
-Any combination of the 7 guides can be active simultaneously:
+Any combination of the 9 guides can be active simultaneously:
 
 | Tray Label | Full Name | What It Draws |
 | --- | --- | --- |
 | `Full` | Full Head | 3D skull sphere, brow line, side plane of the head, and jaw projected through a pinhole camera model from 3D head pose |
 | `Mask` | Face Mask | Flat anatomical planes of the forehead, eyes, nose, cheeks, and chin |
-| `Contours` | Contours | Vertical centre line plus curved cross-contours across the hairline, brow, and lips |
+| `Nose` | Nose Planes | Planes of the nose, including the tip and nostrils |
+| `Eyes` | Eye Planes | Planes of the eyelids and sockets |
+| `Lips` | Lip Planes | Planes of the upper and lower lip |
+| `Features` | Face Features | Cranial sphere, centre line, jaw, and named lines at the eyes, nose base, mouth, and chin, with marks at the ends of the eyes, nose, and mouth |
 | `Thirds` | Face Thirds | Level horizontal lines—switchable between **Equal parts** (3 equal heights) and **Brow line** (hairline, brow, nose, chin) |
 | `Fifths` | Face Fifths | Upright vertical lines passing through the inner and outer corners of the eyes |
 | `Frame` | Face Frame | Outer bounding box around the face to verify overall height-to-width proportion |
-| `Triangle` | Feature Triangle | Geometric triangle connecting the eyes and mouth to verify internal feature spacing |
 
 ### Head Guide Controls & Multi-Face Handling
 
 - **Angles supported**: Full face (front), seven-eighths view, three-quarter view, profile, high angle, and low angle.
-- **Per-guide line colour & thickness**: Each of the 7 guides stores its own hex colour and thickness (`1–10 pt`, `1 pt` steps). Quick swatches: Red (`#CF3A20`), White, Yellow, Black; plus a 12-colour sheet (White, Yellow, Red, Green, Cyan, Blue, Magenta, Orange, Gold, Pink, Purple, Black).
+- **Far side**: On a turned head, lines on the hidden side of `Full`, `Mask`, `Nose`, `Eyes`, and `Lips` are dotted. The **Far side** switch, on at first, hides them.
+- **Features controls**: **Labels** turns the names on or off. The **T** button draws one line along the brow and one down to the chin: equal lengths are green, and what is left over is dashed pink.
+- **Per-guide line colour & thickness**: Each of the 9 guides stores its own thickness (`1–10 pt`, `1 pt` steps), and each except `Features`, which has fixed colours, its own hex colour. Quick swatches: Red (`#CF3A20`), White, Yellow, Black; plus a 12-colour sheet (White, Yellow, Red, Green, Cyan, Blue, Magenta, Orange, Gold, Pink, Purple, Black).
 - **Group photos**: Switch between detected faces by tapping a face directly in the photo (with generous `15%` hit margin) or picking from cropped face thumbnails (`Face X of N`).
 - **Non-portrait photos**: When no face is detected (landscapes, buildings, still life, animals), only Head Guide stays off; Scale Grid, Sketch, Values, and Mosaic all remain fully usable. Tapping Head opens a card offering **Crop closer** or **Look again**.
 
@@ -217,7 +221,7 @@ Every tool is unlocked **free for the first week** (tracked locally in iOS Keych
 | Scale Grid (A6–A1, true mm, sticky rulers, Move grid) | Included | Included | Included |
 | Save to Photos & Share (full-res vector overlays) | Included | Included | Included |
 | Print to Size (exact mm, single & multi-sheet tiled) | Included | Included | Included |
-| Head Guide (7 overlays, 3D pose, multi-face, Look again) | Included | — | Included |
+| Head Guide (9 overlays, 3D pose, multi-face, Look again) | Included | — | Included |
 | Sketch (5 offline styles, 20–100% strength) | Included | — | Included |
 | Values (2–10 steps, Value Levels, gold highlight, grisaille, breakdown sheets) | Included | — | Included |
 | Mosaic (GPU CIELAB colour & grey patches) | Included | — | Included |

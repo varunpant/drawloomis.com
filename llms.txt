@@ -21,14 +21,17 @@ DrawLoomis is designed for portrait painters, figurative artists, landscape and 
   - **Hybrid multi-stage on-device face scan**: Combines **MediaPipe Face Landmarker** (`478` 3D facial landmarks + 4×4 facial transformation matrices) and **Apple Vision** (`VNDetectFaceRectanglesRequest`) to detect up to **10 faces** in a single image (5 in MediaPipe's primary pass + Vision-assisted zoomed close-ups at 1.8×–4× scales with yaw verification for small or profile heads).
   - **Off-centre perspective correction & fallback retries**: Automatically re-computes 3D head pose from a centred `1.7×` close-up when a face sits far from the frame centre (preventing lens/FOV skew), retries at higher sensitivity (`0.2` confidence) with 3D pose believability filtering, and retries with a `+35%` padded grey border to catch tight close-ups or heads touching the frame edge.
   - **"Look again" deep scan**: For dark, shadowy, or difficult photos, lifts shadows (`CIHighlightShadowAdjust` + `CIGammaAdjust`) and scans overlapping `60%` and `35%` sliding-window close-ups across the image.
-  - **7 combinable vector overlays** (each with independently saved line colour and thickness, or adjustable together):
+  - **9 combinable vector overlays** (each with its own saved line thickness and, except `Features`, its own colour, or adjustable together):
     1. `Full` (*Full Head*): 3D skull ball, brow line, side plane of the head, and jaw projected via a pinhole camera model across front, seven-eighths, three-quarter, profile, high-angle, and low-angle views.
     2. `Mask` (*Face Mask*): Flat planar structure of the forehead, eyes, nose, cheeks, and chin.
-    3. `Contours`: Vertical centre line plus curved cross-contours at the hairline, brow, and lips.
-    4. `Thirds` (*Face Thirds*): Level horizontal lines switchable between *Equal parts* (three equal vertical divisions) and *Brow line* (anatomical hairline, brow, nose, and chin).
-    5. `Fifths` (*Face Fifths*): Vertical alignment lines through the inner and outer corners of the eyes.
-    6. `Frame` (*Face Frame*): Outer facial bounding box for checking height-to-width proportion.
-    7. `Triangle` (*Feature Triangle*): Eye-to-mouth geometric triangle for internal placement.
+    3. `Nose`: Planes of the nose, including the tip and nostrils.
+    4. `Eyes`: Planes of the eyelids and sockets.
+    5. `Lips`: Planes of the upper and lower lip.
+    6. `Features` (*Face Features*): Cranial sphere, centre line, and named lines at the eyes, nose base, mouth, and chin, with the jaw and the ends of the eyes, nose, and mouth marked. Fixed colours. *Labels* turns the names on or off. The *T* button compares the width of the face at the brow with its height from brow to chin: equal lengths are green, and what is left over is dashed pink.
+    7. `Thirds` (*Face Thirds*): Level horizontal lines switchable between *Equal parts* (three equal vertical divisions) and *Brow line* (anatomical hairline, brow, nose, and chin).
+    8. `Fifths` (*Face Fifths*): Vertical alignment lines through the inner and outer corners of the eyes.
+    9. `Frame` (*Face Frame*): Outer facial bounding box for checking height-to-width proportion.
+  - **Far side switch**: On a turned head, lines on the hidden side of `Full`, `Mask`, `Nose`, `Eyes`, and `Lips` are dotted. The switch hides them.
   - **Group photo face picker**: Tap any face directly on the photo or choose from cropped face thumbnails (`Face X of N`).
   - **Line styling**: 4 quick colours (Red, White, Yellow, Black), 12-colour palette sheet, and `1–10 pt` thickness (`1 pt` steps).
   - **Non-portrait photos**: When no face is present (landscapes, still life, architecture, pets), only Head Guide is inactive—every other tool works normally, and tapping Head offers *Crop closer* or *Look again*.
@@ -82,7 +85,7 @@ DrawLoomis is designed for portrait painters, figurative artists, landscape and 
 
 ## Feature Sections
 
-- [Head Construction Guide](https://drawloomis.com/#head-guide): 3D skull, brow, side plane, and jaw guides, 7 combinable overlays, multi-angle face scan, and group-photo face picker.
+- [Head Construction Guide](https://drawloomis.com/#head-guide): 3D skull, brow, side plane, and jaw guides, 9 combinable overlays, multi-angle face scan, and group-photo face picker.
 - [Scale Grid (Grid Method)](https://drawloomis.com/#grid): Real-millimetre A6–A1 drawing grid with numbered edges, sticky zoom rulers, draggable alignment, and customizable line styling.
 - [Print to Size & Multi-Sheet Tiling](https://drawloomis.com/#print): Live paper preview, exact-scale AirPrint output with or without grid, and tiled printing larger than A4.
 - [Sketch (Photo to Line Art)](https://drawloomis.com/#sketch): Offline Pencil, Ink, Fine, Charcoal, and Photocopy conversion with 20–100% strength control.
