@@ -37,7 +37,8 @@ for (const viewer of document.querySelectorAll('.viewer')) {
     }, { rootMargin: '1000px' }).observe(pin);
     let shown;
     const follow = () => {
-      if (!canPin.matches) return;
+      // A .narrow one has no height on a wide screen.
+      if (!canPin.matches || !pin.offsetHeight) return;
       const progress = Math.min(Math.max(-pin.getBoundingClientRect().top / distance(), 0), 0.999);
       const button = choices.children[Math.floor(progress * choices.children.length)];
       if (button !== shown) choose(shown = button);

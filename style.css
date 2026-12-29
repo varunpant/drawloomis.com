@@ -94,6 +94,12 @@ figcaption strong { display: block; color: var(--text); font-size: 1.1875rem; }
 .row figcaption, .prints figcaption { text-align: center; }
 .three { grid-template-columns: repeat(3, 1fr); }
 .angles { max-width: 66rem; }
+/* Three pictures side by side; on a phone they take turns in a pinned viewer instead. */
+.pin.narrow { display: none; }
+@media (max-width: 760px) {
+  .pin.narrow.live { display: block; }
+  .pin.narrow.live + .row { display: none; }
+}
 #face-viewer { max-width: 72rem; }
 #face-viewer img { width: 100%; height: auto; border: 1px solid #3A352C; }
 #face-viewer figcaption { min-height: 0; margin: 0; }
