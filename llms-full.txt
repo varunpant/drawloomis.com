@@ -1,0 +1,255 @@
+# DrawLoomis — Complete App, Feature, Printing & Technical Reference
+
+> DrawLoomis (App Store: *DrawLoomis: Portrait Drawing*, Subtitle: *Face Grid, Sketch & Values*) is an offline, privacy-first artist reference and drawing-guide app for iPhone, iPad, and iPhone Duo. It converts any reference photo into portrait, figure, still-life, architectural, and landscape drawing studies with 3D head construction guides, true-millimetre grids, offline line art, interactive value and grisaille studies, GPU colour mosaics, live WYSIWYG export/print previews, and exact-scale multi-sheet printing.
+
+- Website: https://drawloomis.com/
+- LLM Index: https://drawloomis.com/llms.txt
+- App Store: https://apps.apple.com/app/id6757978345
+- Developer & Support: Varun Pant (varun@varunpant.com)
+- Platforms: iPhone, iPad, and iPhone Duo
+- Minimum OS: iOS 18.2+ (foldable iPhone Duo layouts supported on iOS 27.1+)
+- Offline & Privacy: 100% on-device image processing; no account, no ads, no tracking, no photo uploads.
+
+---
+
+## 1. Photo Input, Share Extension & Image Loading
+
+- **iOS Photos Picker**: Choose any image from your Photos library, including iCloud Photos (displays an accessible loading indicator while downloading and a clear retry message if offline).
+- **"Open in DrawLoomis" iOS Share Extension**: Share any photo directly from Apple Photos, Safari, Files, Pinterest, or any other app via the standard iOS Share Sheet. The non-UI Share Extension copies the raw image file (or raw data / PNG representation when an app shares an in-memory image) into the shared app container without unpacking large images in extension memory, then opens DrawLoomis directly via `grid://open` and launches straight into Adjust.
+- **No built-in camera viewfinder**: DrawLoomis operates on photos from your Photos library or shared from other apps (e.g., pictures taken with the iOS Camera app or scanned via Apple Files/Notes).
+- **Safe, high-resolution decoding**: Automatically normalizes EXIF orientation (`UIImage.opened(from:)`) and scales oversized photos to hardware memory limits (`4,096 px` longest side on 3 GB RAM devices such as iPhone XR / SE 2nd gen; `6,000 px` on 4 GB+ devices).
+- **Never modifies originals**: All cropping, effects, overlays, exports, and prints leave your original photo untouched.
+
+---
+
+## 2. Non-Destructive Adjust (Crop, Straighten, Turn & Flip)
+
+Start from a photo framed to match your paper or canvas.
+
+| Control | Range / Options | Behaviour |
+| --- | --- | --- |
+| Aspect-ratio presets | `Free`, `A4` (210:297 ISO A-series), `3:4`, `Square` (1:1) | Tap `A4` or `3:4` again to toggle portrait/landscape |
+| Framing gestures | Drag inside frame, drag corners/sides, 2-finger pinch & rotate | Mirrors iOS Photos; 2-finger zoom and rotate pivot around the midpoint between fingers |
+| Straighten dial | `-45°` to `+45°` (snaps to `0°` within `0.5°` on pinch) | Auto-fits inside photo bounds so no empty wedges appear in corners |
+| Quarter turn | 90° clockwise steps | Preserves current cropped region as the photo rotates |
+| Flip | Horizontal mirror (left ↔ right) | Flips as seen regardless of prior quarter turns |
+| Reset | Whole original photo | Restores uncropped original anytime |
+
+- **Re-crop without losing work**: Tap the crop button in the editor at any time to re-open Adjust on the full original photo. Confirming keeps your active tools enabled and recalculates face detection and effects automatically for the new crop.
+
+---
+
+## 3. Face Scanning & Head Construction Guide (`Head Guide`)
+
+Automatically locates faces and projects 3D head construction and facial proportion lines over portraits.
+
+### Multi-Stage On-Device Face Scan Pipeline
+
+1. **Primary whole-image scan**: **MediaPipe Face Landmarker** (`478` 3D landmarks + 4×4 facial transformation matrices per face, `.image` mode, `0.5` confidence, up to 5 faces).
+2. **Off-centre perspective straightening**: If a detected face lies far from the centre of the image (`> 0.3 × image height`), DrawLoomis renders a centred `1.7×` close-up around that face and re-solves its 3D head pose so camera-edge perspective distortion does not skew the head guide.
+3. **Apple Vision hybrid catch-up**: **Apple Vision** (`VNDetectFaceRectanglesRequest`) finds smaller or side-profile faces MediaPipe missed, enlarges each region across `1.8×–4×` scales (`512–2,048 px`), runs MediaPipe on the close-up, and verifies head yaw agreement (within `25°`)—combining up to **10 faces** per photo.
+4. **Automatic sensitivity & border-padding fallbacks**: If no faces are found initially, retries at higher sensitivity (`0.2` confidence, keeping only faces with a valid 3D head pose) and retries on a `+35%` grey-padded canvas so tightly cropped heads touching the photo edge can still be measured.
+5. **"Look again" deep scan**: If a face still isn't found (e.g., dark lighting or very small subject), tapping **Look again** lifts shadows (`CIHighlightShadowAdjust` + `CIGammaAdjust`), re-runs detection, and scans overlapping `60%` and `35%` sliding-window tiles across the entire photo.
+
+### 7 Combinable Head Guide Overlays
+
+Any combination of the 7 guides can be active simultaneously:
+
+| Tray Label | Full Name | What It Draws |
+| --- | --- | --- |
+| `Full` | Full Head | 3D skull sphere, brow line, side plane of the head, and jaw projected through a pinhole camera model from 3D head pose |
+| `Mask` | Face Mask | Flat anatomical planes of the forehead, eyes, nose, cheeks, and chin |
+| `Contours` | Contours | Vertical centre line plus curved cross-contours across the hairline, brow, and lips |
+| `Thirds` | Face Thirds | Level horizontal lines—switchable between **Equal parts** (3 equal heights) and **Brow line** (hairline, brow, nose, chin) |
+| `Fifths` | Face Fifths | Upright vertical lines passing through the inner and outer corners of the eyes |
+| `Frame` | Face Frame | Outer bounding box around the face to verify overall height-to-width proportion |
+| `Triangle` | Feature Triangle | Geometric triangle connecting the eyes and mouth to verify internal feature spacing |
+
+### Head Guide Controls & Multi-Face Handling
+
+- **Angles supported**: Full face (front), seven-eighths view, three-quarter view, profile, high angle, and low angle.
+- **Per-guide line colour & thickness**: Each of the 7 guides stores its own hex colour and thickness (`1–10 pt`, `1 pt` steps). Quick swatches: Red (`#CF3A20`), White, Yellow, Black; plus a 12-colour sheet (White, Yellow, Red, Green, Cyan, Blue, Magenta, Orange, Gold, Pink, Purple, Black).
+- **Group photos**: Switch between detected faces by tapping a face directly in the photo (with generous `15%` hit margin) or picking from cropped face thumbnails (`Face X of N`).
+- **Non-portrait photos**: When no face is detected (landscapes, buildings, still life, animals), only Head Guide stays off; Scale Grid, Sketch, Values, and Mosaic all remain fully usable. Tapping Head opens a card offering **Crop closer** or **Look again**.
+
+---
+
+## 4. Scale Grid (True-Millimetre Grid Method)
+
+Transfer any reference photo—portrait, still life, architecture, or landscape—to paper or canvas at exact physical size.
+
+- **True-millimetre geometry (`ScaleGridGeometry`)**: Shared identically across the live screen, saved photos, and AirPrint output. Squares are never stretched or squeezed to fit an uneven page width; the final edge square is clipped naturally so every square stays true to size.
+- **Paper presets (ISO A-series)**:
+  - `A6`: 105 × 148 mm
+  - `A5`: 148 × 210 mm
+  - `A4`: 210 × 297 mm (default)
+  - `A3`: 297 × 420 mm
+  - `A2`: 420 × 594 mm
+  - `A1`: 594 × 841 mm
+- **Square size**: `5 mm` minimum up to one quarter of the selected paper's width, in `5 mm` steps (default `20 mm`).
+- **Line styling**: `1 pt` to `10 pt` thickness in `0.5 pt` steps, 4 quick colours + 12-colour palette. Line strokes stay visually consistent when zooming (`thickness / zoomScale`).
+- **Numbered squares & sticky zoom rulers**:
+  - At `1×` zoom, row and column numbers render cleanly along the top and left edges (automatically omitting sliver squares `<30%` wide and avoiding duplicate overlap in the top-left corner).
+  - Above `1×` zoom (up to `20×`), sticky horizontal and vertical numbered rulers (`ScaleGridRuler`) dock along the screen edges and show a subtle background while panning so you always know which square you are copying.
+- **Move grid**: Toggle on to drag the grid freely across the photo—aligning a line directly onto an eye centre, horizon, or architectural vertical. The offset is saved in millimetres and carried into Export and Print to Size.
+
+---
+
+## 5. Sketch (Offline Photo-to-Line-Art Conversion)
+
+Convert any photo on-device into a clean drawing study or tracing outline.
+
+| Style | Engine & Processing | Visual Result |
+| --- | --- | --- |
+| `Pencil` | Core Image (`CIColorDodgeBlendMode` on greyscale + inverted blur) | Soft graphite-style shading |
+| `Ink` | On-device line drawing | Clean, clear ink outlines |
+| `Fine` | `Ink` + `CISharpenLuminance` (`0.8` sharpness) | Thinner, lighter, crisp line work |
+| `Charcoal` | `Ink` + custom `CIToneCurve` | Heavy, grainy, expressive darks |
+| `Photocopy` | `Ink` + 2-level `CIColorPosterize` | Pure black-and-white outline, ideal for tracing |
+
+- **Strength slider**: `20%` to `100%` (in `5%` steps). Below `100%`, warm white paper shows through—both on screen and in saved/printed images—so you can print a faint outline and draw directly on top.
+- **Combinable**: Overlay `Head Guide` and/or `Scale Grid` on top of any Sketch style.
+
+---
+
+## 6. Values & Grisaille Study (2–10 Step Tonal Analysis)
+
+Break any photo into clean light-and-shadow masses for tonal drawing, notan, or grisaille underpainting.
+
+- **Steps**: `2` to `10` flat tonal steps, numbered from darkest (`1`) to lightest (default `5`).
+  - `2` steps: notan (light vs. shadow only).
+  - `3` steps: initial block-in.
+  - `4–5` steps: classic portrait modelling.
+  - `7–10` steps: subtle transitions and fine detail.
+- **Edge-preserving Metal GPU pipeline**: Computes Rec. 601 luminance (`0.299 R + 0.587 G + 0.114 B`), runs a 2-pass `9 px` median filter (on a copy up to `1,000 px`) to clear sensor noise while keeping shadow boundaries razor-sharp, and segments pixels through a 256-entry lookup table in a Metal shader (`luminanceSegment`).
+- **3 ways to set tonal thresholds**:
+  1. **Photo's own (default)**: 1D k-means clustering over the photo's 256-bin luminance histogram (up to 30 iterations) so value bands match the photo's actual lights and darks.
+  2. **Even steps**: Spaces boundaries equally from black to white.
+  3. **Value Levels (manual interactive graph)**: Displays the photo's full brightness histogram with draggable handles for every step boundary (minimum `4` luminance levels apart). On iPad and landscape iPhone Duo, the Value Levels graph sits live inside the Values column; on iPhone, it opens right in the tray.
+- **Tap-to-highlight any value step**: Tap a numbered swatch or a band inside Value Levels to highlight every pixel in that single step in **gold** (with all other steps neutral grey)—making it effortless to locate the darkest dark, midtones, or cleanest paper highlights. Tapping again returns to normal; exporting automatically restores real values.
+- **3 fill modes**:
+  - **Grey**: Classic black-to-white grisaille value scale.
+  - **Colour**: Preserves the photo's own hues while flattening brightness into each tonal step (ideal for glazing colour over a grisaille underpainting).
+  - **Average colours** (optional toggle in Colour mode): Fills each value step with one averaged colour to produce a cohesive limited palette.
+
+---
+
+## 7. Mosaic (GPU Colour-Patch Simplification)
+
+Simplify complex textures and thousands of subtle colours into flat, shape-following colour blocks for accurate paint mixing.
+
+- **Metal GPU CIELAB superpixels**: Inspired by EPFL's SLIC superpixel algorithm—converts the image to perceptual CIELAB colour space, runs 10 clustering iterations over 3×3 neighbouring patch centres (compactness `10`), merges loose sub-patches smaller than a quarter patch (up to 50 neighbour-label passes), and fills each patch with its average colour. Uses integer fixed-point accumulation (`LAB_SCALE = 1/128`) so it works across older and newer iPhones/iPads without requiring `atomic_float`.
+- **Patch size**: `100` to `2,000` (in steps of `100`): Small (`<600`), Medium (`600–1,299`), Large (`1,300+`).
+- **Detail (working resolution)**: `512 px` to `4,096 px` along the longest side (in `256 px` steps; capped at `2,048 px` on 3 GB RAM devices). Lower values compute faster.
+- **Colour or Grey**: Toggle instantly between colour-mixing patches and greyscale planar blocks.
+
+---
+
+## 8. Export Preview, Full-Resolution Rendering & Print to Size
+
+Save, share, or print exactly what you see on screen—at full resolution and true physical scale.
+
+### Live WYSIWYG Export (`ExportView`)
+
+- **Accurate preview**: Renders overlays at the same reference layout width (`390 pt`) used for final export so preview line weights match the saved/printed output.
+- **Independent layer toggles**:
+  - Active **Effect** (`Sketch` style, `Values` step count, or `Mosaic` colour/grey) — on/off
+  - **Head Guide** (displays active guide names, e.g. *Full, Thirds*) — on/off
+  - **Scale Grid** (displays paper & square size, e.g. *A4, 20 mm squares*) — on/off
+- **Vector-sharp overlay compositing (`PhotoRenderer`)**: Converts Head Guide and Scale Grid overlays into a vector PDF page and draws them onto the full-resolution raster image off the main thread, keeping lines and numbers crisp at up to `6,000 px`. Sketch opacity blends over warm white paper.
+- **Actions**: **Save to Photos** (saves a full-size copy; original untouched), **Share** (iOS Share Sheet to Procreate, Files, AirDrop, Mail, etc.), and **Print to Size**.
+
+### Print to Size & Multi-Sheet Tiling (`PrintToSizeView` & `TrueSizePageRenderer`)
+
+- **Live scaled paper preview**: Displays the exact white paper sheet (`A6–A1`) with realistic drop shadow on a dark studio canvas, updating immediately when you change paper size, square size, line thickness, grid toggle, quarter-turn orientation, or breakdown picture count.
+- **True millimetre output**: Uses exact `72 / 25.4` points per millimetre so a `20 mm` square measures `20 mm` with a ruler on paper.
+- **Print controls**:
+  - Paper size: `A6`, `A5`, `A4`, `A3`, `A2`, `A1`
+  - Quarter-turn button: rotates photo (and cached breakdown tiles) in `90°` steps
+  - Grid controls (single-print mode): Square size (`5 mm`+), Line thickness (`1–10 pt`), `Print the grid` on/off
+- **Intelligent AirPrint paper & tiling**:
+  - `TrueSizePaperChooser` automatically selects the closest loaded printer paper (`UIPrintPaper.bestPaper`) and sets portrait/landscape print orientation automatically.
+  - A page matching the printer's paper size stays cleanly on **1 sheet** (with `3 pt` edge tolerance so printer margins never cause spurious extra pages).
+  - Any page larger than the printer's paper (e.g., `A3`, `A2`, or `A1` printed on an `A4` printer) is **automatically tiled across multiple sheets (`across × down`)** at the exact same physical scale to trim and tape together.
+
+### Printable Value Breakdown Sheets (`ValueSheet`)
+
+Available inside **Print to Size** whenever Values is active and included in Export:
+
+- **Pictures stepper (`1` to `6`)**: `1` produces a single print (with optional Scale Grid); `2–6` builds a progressive breakdown sheet on a single page (capped at the number of distinct values chosen).
+- **Progressive step selection**: Starts at `2` values (notan), steps evenly up to your chosen value count, and ends with the reference photo (e.g., with 5 values and 4 pictures: `2 values`, `4 values`, `5 values`, `Photo`).
+- **Consistent colour mode**: Grey value studies end with a black-and-white reference photo; Colour value studies end with a colour reference photo.
+- **Respects your choices**: Applies your custom hand-dragged Value Levels to the picture matching your chosen step count, uses Even steps on intermediate tiles if enabled, and overlays **Head Guide** onto every picture on the sheet if Head Guide is included in Export.
+- **Smart page layout & low-memory printing**: Tests portrait and landscape orientations and all column counts (`1..N`), selecting the arrangement that makes each picture largest (with a slight preference for filling every grid cell cleanly). Draws each tile directly onto the print context (up to `2,000 px` per tile, cached across stepper adjustments) so even an `A1` breakdown sheet prints cleanly without high memory usage.
+
+---
+
+## 9. Studio Ergonomics, Zoom, Adaptive Devices & Settings
+
+- **Up to `20×` pinch-to-zoom (`ZoomableScrollView`)**: Smooth UIKit scroll-view zooming from `1×` to `20×`, preserving your exact focal point automatically when rotating or folding the device.
+- **Always-awake drawing screen**: Disables the iOS idle sleep timer (`isIdleTimerDisabled = true`) while the editor is open so your reference never dims or locks while you draw.
+- **Smart framing & control hiding**: Tap the photo to hide or restore the last open tool tray; on iPhone, unzoomed photos smoothly shift up or aside so open trays cover less of the artwork.
+- **Optional Hold-to-Compare**: Enable *Compare button* in Settings to press and hold a button in the editor to view the unmodified original photo (without overlays) anytime.
+- **Adaptive layouts across every Apple form factor**:
+  - **iPhone**: Floating Liquid Glass top bar, bottom 5-tool capsule (`Head`, `Grid`, `Sketch`, `Values`, `Mosaic`), and persistent tool tray (shifts to the right in landscape).
+  - **iPad**: Full-height 3-column workspace (photo canvas, full-height controls column with inline Value Levels histogram, and outer icon rail). Includes an optional **iPhone layout** switch in Settings to float tools over the photo instead.
+  - **iPhone Duo (iOS 27.1+)**:
+    - *Closed (small screen)*: Single vertical button column beside the camera; status bar hidden to maximize artwork.
+    - *Open flat*: Standard iPhone layout upright; 3-column studio workspace in landscape.
+    - *Half-open horizontally (laptop posture)*: Photo on the upper half, controls and icons on the lower half.
+    - *Half-open vertically (book posture)*: 3-column workspace, or—when controls are put away with an effect active—**original photo on the left and edited study on the right with synchronized pinch-zoom (`PhotoZoomLink`)**, keeping the fold crease clear.
+- **App Settings**: Theme (`System`, `Light`, `Dark` for controls while the photo canvas stays dark), Compare button toggle, iPhone layout toggle (iPad/Duo), Restart welcome tour (8-page visual studio walkthrough), and Reset to Defaults.
+- **Performance & reliability**: Heavy GPU work runs off the main thread in an actor (`EffectProcessor`) with LRU caching (`EffectCache`), debounced gold border glow (`WorkingGlow` after `0.3s`), automatic cancellation when parameters change, and automatic retry if iOS suspends the GPU in the background.
+- **Hardware scaling**:
+  - 3 GB RAM devices (iPhone XR, SE 2nd gen): up to `4,096 px` photo, `2,048 px` Mosaic Detail, `100 MB` cache.
+  - 4 GB RAM devices (iPhone XS, 11, SE 3rd gen, iPad mini 6): up to `6,000 px` photo, `4,096 px` Mosaic Detail, `200 MB` cache.
+  - >4 GB RAM devices: up to `6,000 px` photo, `4,096 px` Mosaic Detail, `400 MB` cache.
+
+---
+
+## 10. Pricing & Included Features
+
+Every tool is unlocked **free for the first week** (tracked locally in iOS Keychain; no account or signup required).
+
+| Feature | First Week | Free Forever | DrawLoomis Pro |
+| --- | --- | --- | --- |
+| Adjust (crop, straighten, turn, flip) | Included | Included | Included |
+| Scale Grid (A6–A1, true mm, sticky rulers, Move grid) | Included | Included | Included |
+| Save to Photos & Share (full-res vector overlays) | Included | Included | Included |
+| Print to Size (exact mm, single & multi-sheet tiled) | Included | Included | Included |
+| Head Guide (7 overlays, 3D pose, multi-face, Look again) | Included | — | Included |
+| Sketch (5 offline styles, 20–100% strength) | Included | — | Included |
+| Values (2–10 steps, Value Levels, gold highlight, grisaille, breakdown sheets) | Included | — | Included |
+| Mosaic (GPU CIELAB colour & grey patches) | Included | — | Included |
+
+**DrawLoomis Pro plans (US prices; local App Store prices vary by country):**
+- **Monthly**: $1.99 / month
+- **Yearly**: $9 / year ($0.75 / month)
+- **Lifetime**: $19 one-time payment
+
+Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period.
+
+---
+
+## 11. Frequently Asked Questions
+
+- **Does DrawLoomis work on photos without a face?**
+  Yes. Adjust, Scale Grid, Sketch, Values, Mosaic, Save/Share, and Print to Size work on any photo—landscapes, buildings, still life, flowers, hands, or animals. Only Head Guide requires a face.
+- **Can it find a face turned to the side or in a group photo?**
+  Yes. Front, seven-eighths, three-quarter, profile, high-angle, and low-angle views work well, and up to 10 faces can be detected in group photos. A head turned almost completely away from the camera has too few visible features to measure.
+- **Does it work offline?**
+  Yes. All image processing—face detection, 3D head construction, Sketch line art, Values, Mosaic, Scale Grid, and AirPrint—runs entirely on-device without an internet connection.
+- **Are my photos uploaded?**
+  No. Photos and face measurements stay on your iPhone or iPad unless you save or share them yourself.
+
+---
+
+## 12. Support, Privacy & Terms
+
+- **Support**: varun@varunpant.com (include iPhone/iPad model, what happened, and a screenshot if helpful).
+  - *Head guide doesn't appear*: Needs a measurable face in reasonably even light; use **Crop closer** or **Look again**.
+  - *Printed squares are the wrong size*: Use **Print to Size** and print at **100%**, turning off printer options like "Fit to page" or "Scale to fit", then check one square with a ruler.
+  - *Picture didn't save to Photos*: Open iOS **Settings** -> **DrawLoomis** -> **Photos** and allow permission to add photos.
+  - *Subscriptions & refunds*: Cancel in iOS **Settings** -> Apple Account -> **Subscriptions** -> **DrawLoomis** (deleting the app does not cancel). Refunds are handled by Apple at https://reportaproblem.apple.com.
+- **Privacy (updated 29 December 2026)**: Data controller is Varun Pant (varun@varunpant.com). Photos, face measurements, and tool settings stay on-device. RevenueCat verifies Pro status using a random ID, DrawLoomis purchase history, device type, OS version, and country (no name, email, or photos). The website uses cookie-free Cloudflare Web Analytics and strictly opt-in Google Analytics (`_ga*`).
+- **Terms of Use (updated 28 December 2026)**: Supplements Apple's Standard EULA (https://www.apple.com/legal/internet-services/itunes/dev/stdeula/). Users keep full rights to their photos and artwork and should verify printed square measurements before cutting paper or starting a large work.
