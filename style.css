@@ -10,9 +10,10 @@ html { background: var(--ground); scroll-behavior: smooth; -webkit-text-size-adj
 body { color: var(--text); font: 400 1.125rem/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; }
 img { display: block; max-width: 100%; height: auto; }
 [hidden] { display: none !important; }
-h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; }
-h1 { font-size: clamp(3.25rem, .5rem + 7.04vw, 7.5rem); }
-h2 { font-size: clamp(2.6rem, 1rem + 3.89vw, 4.75rem); }
+h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; overflow-wrap: break-word; }
+/* The vw inside min() keeps long words on a phone screen when the text is very large */
+h1 { font-size: clamp(min(3.25rem, 16.25vw), .5rem + 7.04vw, 7.5rem); }
+h2 { font-size: clamp(min(2.6rem, 13vw), 1rem + 3.89vw, 4.75rem); }
 em { font-style: normal; color: var(--gold); }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 :focus:where([tabindex="-1"]) { outline: none; }
@@ -22,7 +23,7 @@ em { font-style: normal; color: var(--gold); }
 .bar .button { flex: none; }
 .bar { gap: 1.5rem; position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center;
   padding: calc(.75rem + env(safe-area-inset-top)) var(--edge) .75rem; background: rgb(14 14 16 / .72); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
-.brand { display: flex; align-items: center; gap: .625rem; color: inherit; text-decoration: none; font: 700 1.375rem var(--display); }
+.brand { display: flex; align-items: center; gap: .625rem; color: inherit; text-decoration: none; font: 700 min(1.375rem, 6vw) var(--display); }
 .brand img { border-radius: 8px; }
 .button { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0 1.75rem; border-radius: 99px; background: var(--gold); color: var(--on-gold); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .button:hover { background: #EDD29A; }
@@ -65,7 +66,7 @@ body::after { inset: 0; opacity: .035;
 main > section:not(.opening) { padding: clamp(5rem, 10vw, 10rem) var(--edge); }
 .intro { max-width: 60rem; margin: 0 auto clamp(2.5rem, 5vw, 4.5rem); text-align: center; }
 .lead { color: var(--quiet); font-size: clamp(1.1875rem, .75rem + .77vw, 1.5rem); line-height: 1.45; max-width: 44rem; margin: 1.5rem auto 0; text-wrap: pretty; }
-h3 { font: 700 clamp(1.75rem, 1rem + 1.69vw, 2.75rem)/1.1 var(--display); text-align: center; margin: clamp(4rem, 8vw, 7.5rem) auto 0; max-width: 40rem; text-wrap: balance; }
+h3 { font: 700 clamp(min(1.75rem, 12vw), 1rem + 1.69vw, 2.75rem)/1.1 var(--display); text-align: center; margin: clamp(4rem, 8vw, 7.5rem) auto 0; max-width: 40rem; text-wrap: balance; }
 .aside { max-width: 40rem; margin: 1.25rem auto 0; text-align: center; color: var(--quiet); }
 figure img { width: 100%; }
 figcaption { margin-top: 1rem; color: var(--quiet); font-size: 1.0625rem; line-height: 1.4; }
@@ -79,8 +80,9 @@ figcaption strong { display: block; color: var(--text); font-size: 1.1875rem; }
 .choices button:hover { background: #3A3A3F; }
 .choices button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
 
-/* A viewer that stays on screen while scrolling moves through its pictures. script.js adds .live. */
-@media (min-height: 520px) {
+/* A viewer that stays on screen while scrolling moves through its pictures. script.js adds .live and asks the same question.
+   In em, so large text gets the room instead. */
+@media (min-height: 32.5em) and (min-width: 18em) {
   .pin.live { height: calc(100svh + (var(--steps) - 1) * 45svh); }
   .pin.live .viewer { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; padding: 5rem 0 1.5rem; }
   .pin.live figure { flex: 1; min-height: 0; container-type: size; }
@@ -184,6 +186,7 @@ main > section.film.live { height: 800svh; padding-block: 0; }
 .plans h3 { margin: 0; font: 600 1.1875rem/1.3 -apple-system, "Segoe UI", Roboto, sans-serif; }
 .cost { font: 700 clamp(3rem, 1rem + 3.89vw, 4.5rem)/1.1 var(--display); color: var(--text); margin: .5rem 0 .25rem; }
 .best .cost { color: var(--on-gold); }
+.scroll { position: relative; overflow-x: auto; }
 table { width: 100%; max-width: 60rem; margin: 3.5rem auto 0; border-collapse: collapse; }
 th, td { padding: 1.125rem .5rem; border-bottom: 1px solid #2C2A27; text-align: center; font-weight: 400; }
 thead th { color: var(--quiet); font-size: 1rem; }
@@ -209,7 +212,7 @@ footer > p { max-width: 72rem; margin: 2.5rem auto 0; }
 .columns button:hover { color: var(--text); }
 .cookies { position: fixed; z-index: 6; left: var(--edge); bottom: calc(1.25rem + env(safe-area-inset-bottom)); max-width: 24rem; padding: 1.25rem; border-radius: 1.25rem; background: #242326; color: var(--text); font-size: 1rem; line-height: 1.4; box-shadow: 0 1rem 3rem rgb(0 0 0 / .5); }
 .cookies a { color: var(--gold); }
-.cookies div { display: grid; grid-template-columns: 1fr 1fr; gap: .625rem; margin-top: 1rem; }
+.cookies div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: .625rem; margin-top: 1rem; }
 .cookies button { min-height: 2.75rem; border: 0; border-radius: 99px; background: var(--text); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 .cookies button:hover { background: #fff; }
 @media (max-width: 760px) { .cookies { left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); max-width: none; padding: 1rem; } }
@@ -253,6 +256,8 @@ section[id] { scroll-margin-top: 3.5rem; }
   .plans { grid-template-columns: 1fr; }
   .columns { grid-template-columns: 1fr 1fr; }
 }
+/* Very large text on a phone */
+@media (max-width: 18em) { .bar .button { display: none; } .columns { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } body::before { animation: none; } }
 
 /* Pages fade into each other, and answers slide open */
@@ -278,4 +283,4 @@ section[id] { scroll-margin-top: 3.5rem; }
 .text h2 { font-size: 1.75rem; line-height: 1.15; margin-top: 3rem; }
 .text h2 ~ p, .text ul { margin-top: .875rem; color: var(--quiet); }
 .text li { margin-top: .5rem; }
-.text a { color: var(--gold); }
+.text a { color: var(--gold); overflow-wrap: anywhere; }

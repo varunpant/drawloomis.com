@@ -26,7 +26,7 @@ for (const viewer of document.querySelectorAll('.viewer')) {
     observer.disconnect();
     for (const button of choices.children) new Image().src = source(button);
   }, { rootMargin: '2500px' }).observe(pin || viewer);
-  const canPin = matchMedia('(min-height: 520px)');
+  const canPin = matchMedia('(min-height: 32.5em) and (min-width: 18em)');
   const distance = () => pin.offsetHeight - viewer.offsetHeight;
   choices.addEventListener('click', ({ target }) => {
     if (!target.dataset.src) return;
