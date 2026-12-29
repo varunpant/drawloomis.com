@@ -114,6 +114,8 @@ main > section.film.live { height: 800svh; padding-block: 0; }
 
 .row { display: grid; gap: clamp(1rem, 2vw, 2rem); max-width: 84rem; margin: clamp(2rem, 4vw, 3.5rem) auto 0; }
 .row img { border-radius: 1.125rem; aspect-ratio: 1000 / 1185; object-fit: cover; object-position: top; }
+.row.pages { max-width: 56rem; }
+.row.pages img { aspect-ratio: 1000 / 1414; border-radius: .25rem; }
 /* Names centred under their pictures, like the headings above them */
 .row figcaption, .prints figcaption { text-align: center; }
 .three { grid-template-columns: repeat(3, 1fr); }
