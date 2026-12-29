@@ -11,8 +11,8 @@ body { color: var(--text); font: 400 1.125rem/1.55 -apple-system, "Segoe UI", Ro
 img { display: block; max-width: 100%; height: auto; }
 [hidden] { display: none !important; }
 h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; }
-h1 { font-size: clamp(3.25rem, 7.6vw, 7.5rem); }
-h2 { font-size: clamp(2.6rem, 5vw, 4.75rem); }
+h1 { font-size: clamp(3.25rem, .5rem + 7.04vw, 7.5rem); }
+h2 { font-size: clamp(2.6rem, 1rem + 3.89vw, 4.75rem); }
 em { font-style: normal; color: var(--gold); }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 :focus:where([tabindex="-1"]) { outline: none; }
@@ -58,14 +58,14 @@ body::after { inset: 0; opacity: .035;
 .opening picture, .opening picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .opening picture img { object-position: 72% 40%; }
 .opening .words { position: relative; width: min(46%, 44rem); padding: 6rem 0 3rem var(--edge); }
-.words p { color: var(--quiet); font-size: clamp(1.125rem, 1.4vw, 1.375rem); margin-top: 1.5rem; max-width: 34ch; }
+.words p { color: var(--quiet); font-size: clamp(1.125rem, .75rem + .57vw, 1.375rem); margin-top: 1.5rem; max-width: 34ch; }
 .opening .words p { max-width: 30ch; }
 .words .note { font-size: 1rem; margin-top: 1rem; }
 
 main > section:not(.opening) { padding: clamp(5rem, 10vw, 10rem) var(--edge); }
 .intro { max-width: 60rem; margin: 0 auto clamp(2.5rem, 5vw, 4.5rem); text-align: center; }
-.lead { color: var(--quiet); font-size: clamp(1.1875rem, 1.6vw, 1.5rem); line-height: 1.45; max-width: 44rem; margin: 1.5rem auto 0; text-wrap: pretty; }
-h3 { font: 700 clamp(1.75rem, 2.8vw, 2.75rem)/1.1 var(--display); text-align: center; margin: clamp(4rem, 8vw, 7.5rem) auto 0; max-width: 40rem; text-wrap: balance; }
+.lead { color: var(--quiet); font-size: clamp(1.1875rem, .75rem + .77vw, 1.5rem); line-height: 1.45; max-width: 44rem; margin: 1.5rem auto 0; text-wrap: pretty; }
+h3 { font: 700 clamp(1.75rem, 1rem + 1.69vw, 2.75rem)/1.1 var(--display); text-align: center; margin: clamp(4rem, 8vw, 7.5rem) auto 0; max-width: 40rem; text-wrap: balance; }
 .aside { max-width: 40rem; margin: 1.25rem auto 0; text-align: center; color: var(--quiet); }
 figure img { width: 100%; }
 figcaption { margin-top: 1rem; color: var(--quiet); font-size: 1.0625rem; line-height: 1.4; }
@@ -98,8 +98,8 @@ main > section.film { padding-block: clamp(3rem, 6vw, 6rem); }
 .film:not(.live) .chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem 2rem; width: 100%; max-width: 72rem; margin: 0 auto; }
 .film:not(.live) .name { font-size: 1.5rem; line-height: 1.2; }
 .film:not(.live) .name + p { margin: .25rem 0 0; max-width: none; min-height: 0; font-size: 1.0625rem; }
-.name { font: 700 clamp(3.25rem, 7.6vw, 7.5rem)/1 var(--display); letter-spacing: -.01em; }
-.name + p { margin-top: 1.25rem; max-width: 24ch; color: var(--quiet); font-size: clamp(1.1875rem, 1.6vw, 1.5rem); line-height: 1.4; }
+.name { font: 700 clamp(3.25rem, .5rem + 7.04vw, 7.5rem)/1 var(--display); letter-spacing: -.01em; }
+.name + p { margin-top: 1.25rem; max-width: 24ch; color: var(--quiet); font-size: clamp(1.1875rem, .75rem + .77vw, 1.5rem); line-height: 1.4; }
 main > section.film.live { height: 800svh; padding-block: 0; }
 .live .still { position: sticky; top: 0; height: 100svh; padding-top: 4rem; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
 .live .chapters { display: grid; }
@@ -182,7 +182,7 @@ main > section.film.live { height: 800svh; padding-block: 0; }
 .plans > div { background: #242326; border-radius: 1.5rem; padding: 2.25rem 1.25rem; color: var(--quiet); }
 .plans .best { background: var(--gold); color: var(--on-gold); }
 .plans h3 { margin: 0; font: 600 1.1875rem/1.3 -apple-system, "Segoe UI", Roboto, sans-serif; }
-.cost { font: 700 clamp(3rem, 5vw, 4.5rem)/1.1 var(--display); color: var(--text); margin: .5rem 0 .25rem; }
+.cost { font: 700 clamp(3rem, 1rem + 3.89vw, 4.5rem)/1.1 var(--display); color: var(--text); margin: .5rem 0 .25rem; }
 .best .cost { color: var(--on-gold); }
 table { width: 100%; max-width: 60rem; margin: 3.5rem auto 0; border-collapse: collapse; }
 th, td { padding: 1.125rem .5rem; border-bottom: 1px solid #2C2A27; text-align: center; font-weight: 400; }
@@ -264,7 +264,7 @@ section[id] { scroll-margin-top: 3.5rem; }
 
 /* Support, privacy and terms */
 .text { max-width: 48rem; margin: 0 auto; padding: 9rem var(--edge) 6rem; }
-.text h1 { font-size: clamp(3rem, 6vw, 5rem); }
+.text h1 { font-size: clamp(3rem, 1rem + 4.89vw, 5rem); }
 .text .lead { margin: 1.5rem 0 0; }
 .text h2 { font-size: 1.75rem; line-height: 1.15; margin-top: 3rem; }
 .text h2 ~ p, .text ul { margin-top: .875rem; color: var(--quiet); }
